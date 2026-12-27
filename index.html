@@ -1,0 +1,1847 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>مطبعة الهوية — بطاقاتك على ورقة A4</title>
+<meta name="description" content="قص وتظبيط صور البطاقات والصور الشخصية وترتيبها على ورقة A4 بمقاسات حقيقية وطباعتها. كل المعالجة جوه المتصفح.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a6fd4'/%3E%3Crect x='7' y='10' width='18' height='12' rx='2' fill='%23fff'/%3E%3Ccircle cx='12' cy='16' r='2.4' fill='%231a6fd4'/%3E%3Crect x='17' y='14' width='6' height='1.6' fill='%231a6fd4'/%3E%3Crect x='17' y='17' width='6' height='1.6' fill='%231a6fd4'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#eef1f6; --card:#fff; --ink:#0f172a; --muted:#5b6472; --line:#dde2ea;
+  --brand:#1a6fd4; --brand2:#0b57ad; --ok:#0d8a5f; --warn:#a15c00; --danger:#c62828;
+  --r:14px; --sh:0 1px 2px rgba(15,23,42,.07), 0 6px 18px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic",Arial,sans-serif;
+  background:var(--bg); color:var(--ink); font-size:15px; line-height:1.55;
+  padding-bottom:calc(78px + env(safe-area-inset-bottom));
+}
+h1,h2,h3{margin:0; font-weight:700; letter-spacing:0}
+h1{font-size:18px}
+h2{font-size:16px; margin-bottom:8px}
+h3{font-size:14px; color:var(--muted); font-weight:600; margin:14px 0 6px}
+p{margin:0 0 8px}
+a{color:var(--brand)}
+.wrap{max-width:1000px; margin:0 auto; padding:0 12px}
+
+header.top{
+  background:linear-gradient(160deg,#12365f,#0b2545); color:#fff;
+  padding:12px 0 10px; position:sticky; top:0; z-index:40;
+  box-shadow:0 2px 10px rgba(8,24,48,.22);
+}
+header.top .wrap{display:flex; align-items:center; gap:10px}
+.logo{width:34px;height:34px;flex:0 0 34px;border-radius:9px;background:#fff2;display:grid;place-items:center}
+.logo svg{width:20px;height:20px}
+.titles{flex:1;min-width:0}
+.titles .sub{font-size:11.5px;color:#c7d7ea;margin-top:-2px}
+.tabs{display:flex; gap:6px; margin-top:10px}
+.tabs button{
+  flex:1; border:0; background:#ffffff1a; color:#dbe7f4; font:inherit; font-size:13px;
+  padding:8px 4px; border-radius:10px; cursor:pointer;
+}
+.tabs button.on{background:#fff; color:#0b2545; font-weight:700}
+.tabs button:disabled{opacity:.45}
+
+main{padding-top:14px}
+.step{display:none}
+.step.on{display:block}
+.card{background:var(--card); border-radius:var(--r); box-shadow:var(--sh); padding:14px; margin-bottom:12px}
+.card.tight{padding:10px}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  border:1px solid var(--line); background:#fff; color:var(--ink);
+  font:inherit; font-size:14.5px; font-weight:600; padding:11px 14px; border-radius:12px;
+  cursor:pointer; min-height:44px; text-decoration:none;
+}
+.btn svg{width:18px;height:18px;flex:0 0 18px}
+.btn.primary{background:var(--brand); border-color:var(--brand); color:#fff}
+.btn.primary:active{background:var(--brand2)}
+.btn.ghost{background:#f6f8fb}
+.btn.danger{color:var(--danger); border-color:#f0c9c9; background:#fff6f6}
+.btn.sm{min-height:34px; padding:6px 10px; font-size:13px; border-radius:9px}
+.btn:disabled{opacity:.45}
+.btn.wide{width:100%}
+.row{display:flex; gap:8px; flex-wrap:wrap}
+.row > .btn{flex:1 1 0; min-width:130px}
+.split{display:flex; gap:8px; align-items:center}
+.hint{font-size:12.5px; color:var(--muted); line-height:1.5}
+.badge{display:inline-block; font-size:11px; background:#eef3fb; color:var(--brand2); border-radius:6px; padding:1px 6px; font-weight:700}
+.badge.warn{background:#fff4e5; color:var(--warn)}
+
+/* upload */
+.bigpick{display:grid; gap:10px; grid-template-columns:1fr 1fr}
+.bigpick label{
+  display:flex; flex-direction:column; align-items:center; gap:8px; justify-content:center;
+  border:1.5px dashed #b9c6d8; border-radius:var(--r); padding:20px 10px; background:#fafcff;
+  cursor:pointer; text-align:center; font-weight:700; font-size:14px; color:#173a63;
+}
+.bigpick label:active{background:#eef5ff}
+.bigpick svg{width:30px;height:30px;color:var(--brand)}
+.bigpick input{display:none}
+.thumbs{display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:10px; margin-top:4px}
+.thumb{border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff}
+.thumb .im{width:100%; height:88px; object-fit:cover; display:block; background:#f0f2f6}
+.thumb .meta{padding:6px 8px; font-size:11.5px; color:var(--muted); display:flex; justify-content:space-between; gap:4px; align-items:center}
+.thumb .acts{display:flex; gap:6px; padding:0 8px 8px}
+.thumb .acts .btn{flex:1; min-height:32px; font-size:12.5px; padding:4px 6px}
+.empty{text-align:center; color:var(--muted); font-size:13.5px; padding:18px 6px}
+
+/* editor */
+.thumbs.strip{display:flex; overflow-x:auto; gap:8px; padding-bottom:4px; -webkit-overflow-scrolling:touch}
+.thumbs.strip .thumb{flex:0 0 92px}
+.thumbs.strip .thumb .im{height:62px}
+.thumbs.strip .thumb.act{border-color:var(--brand); box-shadow:0 0 0 2px #1a6fd433}
+.stage{position:relative; background:#0e1116; border-radius:12px; overflow:hidden; touch-action:none; margin:0 auto}
+.stage canvas{display:block; width:100%; height:auto; touch-action:none}
+.corner{
+  position:absolute; width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50%;
+  background:#ffffff22; border:2px solid #fff; box-shadow:0 0 0 1px #0006; touch-action:none; cursor:grab;
+}
+.corner:after{content:""; position:absolute; inset:9px; border-radius:50%; background:#fff}
+.corner.on{background:#1a6fd4cc; border-color:#fff}
+.loupe{
+  position:absolute; width:96px; height:96px; border-radius:50%; border:2px solid #fff;
+  box-shadow:0 4px 14px #0008; pointer-events:none; background:#000; display:none; overflow:hidden;
+}
+.loupe canvas{width:192px; height:192px; display:block; margin:-48px 0 0 -48px}
+.seg{display:flex; background:#eef1f6; border-radius:11px; padding:3px; gap:3px; margin-bottom:10px}
+.seg button{flex:1; border:0; background:transparent; font:inherit; font-size:13.5px; font-weight:600; color:#3d4756; padding:8px 6px; border-radius:9px; cursor:pointer}
+.seg button.on{background:#fff; color:var(--brand2); box-shadow:0 1px 3px #0f172a1a}
+
+.slider{margin:10px 0}
+.slider .lab{display:flex; justify-content:space-between; font-size:13px; margin-bottom:2px}
+.slider .lab b{font-weight:700; color:var(--brand2); font-variant-numeric:tabular-nums}
+input[type=range]{width:100%; height:32px; margin:0; accent-color:var(--brand); background:transparent}
+select,input[type=text],input[type=number]{
+  font:inherit; font-size:14px; padding:9px 10px; border:1px solid var(--line); border-radius:10px;
+  background:#fff; color:var(--ink); width:100%;
+}
+label.field{display:block; font-size:12.5px; color:var(--muted); font-weight:600; margin-bottom:3px}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px}
+
+/* sheet */
+.sheetwrap{position:relative; width:100%; max-width:400px; margin:0 auto}
+.sheet{
+  position:relative; width:100%; height:0; padding-bottom:141.4286%;
+  background:#fff; box-shadow:0 3px 16px rgba(15,23,42,.18); overflow:hidden;
+  background-image:linear-gradient(#00000008 1px,transparent 1px),linear-gradient(90deg,#00000008 1px,transparent 1px);
+  background-size:10% 7.07%;
+}
+.it{position:absolute; box-sizing:border-box; touch-action:none}
+.it img{width:100%; height:100%; display:block; object-fit:fill; pointer-events:none; -webkit-user-drag:none}
+.it.txt{background:#f7f9fc; border:1px dashed #b9c6d8; display:flex; align-items:center; justify-content:center; color:#33405a; overflow:hidden; padding:0 1mm; text-align:center}
+.it.txt .tx{line-height:1.15; white-space:pre-wrap; overflow:hidden}
+.it.sel{outline:2px solid var(--brand); outline-offset:0; z-index:99}
+.it .rz{
+  position:absolute; left:-12px; bottom:-12px; width:24px; height:24px; border-radius:50%;
+  background:var(--brand); border:2px solid #fff; box-shadow:0 1px 4px #0005; touch-action:none; display:none;
+}
+.it.sel .rz{display:block}
+.guide{position:absolute; background:#e5484d; opacity:.6; display:none; pointer-events:none}
+.guide.v{top:0; bottom:0; left:50%; width:1px}
+.guide.h{right:0; left:0; top:50%; height:1px}
+
+.list{display:flex; flex-direction:column; gap:6px}
+.listrow{display:flex; align-items:center; gap:8px; font-size:13px; border:1px solid var(--line); border-radius:10px; padding:6px 8px}
+.listrow img{width:38px; height:26px; object-fit:cover; border-radius:4px; background:#eef1f6}
+.listrow .nm{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.listrow.on{border-color:var(--brand); background:#f4f8ff}
+
+footer{font-size:12px; color:var(--muted); text-align:center; padding:16px 14px 26px; line-height:1.6}
+
+/* bottom action bar */
+.bar{
+  position:fixed; left:0; right:0; bottom:0; z-index:45; background:#fffffff2; backdrop-filter:blur(6px);
+  border-top:1px solid var(--line); padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+  display:flex; gap:8px;
+}
+.bar .btn{flex:1}
+.bar .btn.primary{flex:1.6}
+
+.toast{
+  position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom)); transform:translateX(-50%);
+  background:#0f172aee; color:#fff; font-size:13.5px; padding:10px 16px; border-radius:22px;
+  z-index:80; max-width:88vw; text-align:center; opacity:0; transition:opacity .2s; pointer-events:none;
+}
+.toast.on{opacity:1}
+.busy{
+  position:fixed; inset:0; background:#0b254566; display:none; place-items:center; z-index:90; color:#fff; font-weight:700;
+}
+.busy.on{display:grid}
+.busy .box{background:#0f172a; padding:14px 20px; border-radius:12px; font-size:14px}
+
+@media (min-width:760px){
+  body{padding-bottom:20px}
+  .bar{position:static; background:transparent; border:0; padding:0; backdrop-filter:none}
+  .step-sheet-grid{display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:14px; align-items:start}
+  .sheetwrap{max-width:460px}
+  h1{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><circle cx="8" cy="11" r="2"/><path d="M13 10h5M13 13.5h5M6 16.2h9"/></svg>
+    </div>
+    <div class="titles">
+      <h1>مطبعة الهوية</h1>
+      <div class="sub">بطاقاتك بمقاسها الحقيقي على ورقة A4</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="tabs">
+      <button id="tabUpload" class="on" data-go="upload">1. الصور</button>
+      <button id="tabEdit" data-go="edit" disabled>2. التظبيط</button>
+      <button id="tabSheet" data-go="sheet" disabled>3. الورقة</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ 1) UPLOAD ============ -->
+  <section id="s-upload" class="step on">
+    <div class="card">
+      <div class="bigpick">
+        <label for="inCam">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8.5h3l1.5-2h9L18 8.5h3v10H3z"/><circle cx="12" cy="13" r="3.6"/></svg>
+          صوّر بالكاميرا
+        </label>
+        <label for="inGal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="10" r="1.8"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>
+          من المعرض
+        </label>
+      </div>
+      <input id="inCam" type="file" accept="image/*" capture="environment" multiple>
+      <input id="inGal" type="file" accept="image/*" multiple>
+      <p class="hint" style="margin-top:12px">
+        صوّر البطاقة وهي على سطح لونه مختلف عن لونها، وخلي الحواف الأربعة باينة وشوية مساحة حوالين البطاقة.
+        تقدر ترفع أكتر من صورة في نفس المرة.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="split" style="justify-content:space-between">
+        <h2 style="margin:0">الصور (<span id="imgCount">0</span>)</h2>
+        <button class="btn sm ghost" id="clearImgs">مسح الكل</button>
+      </div>
+      <div id="uploadList" class="thumbs"></div>
+    </div>
+  </section>
+
+  <!-- ============ 2) EDIT ============ -->
+  <section id="s-edit" class="step">
+    <div class="card tight" id="editStripCard">
+      <div id="editStrip" class="thumbs strip"></div>
+    </div>
+
+    <div class="card">
+      <div class="seg">
+        <button id="segCorners" class="on">1. حدود البطاقة</button>
+        <button id="segAdjust">2. الضبط والقص</button>
+      </div>
+
+      <!-- corners pane -->
+      <div id="paneCorners">
+        <div id="stage" class="stage">
+          <canvas id="editCanvas"></canvas>
+          <div id="overlay"></div>
+          <div id="loupe" class="loupe"><canvas id="loupeCanvas" width="192" height="192"></canvas></div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn sm" id="btnDetect">كشف تلقائي</button>
+          <button class="btn sm" id="btnResetCorners">رجّع الزوايا</button>
+        </div>
+        <p class="hint" style="margin-top:8px">
+          حرّك الدواير الأربعة على أركان البطاقة بالظبط. لو الكشف التلقائي غلط، اسحبهم بإيدك.
+        </p>
+        <button class="btn primary wide" id="btnWarp" style="margin-top:8px">قص وتعديل المنظور</button>
+      </div>
+
+      <!-- adjust pane -->
+      <div id="paneAdjust" style="display:none">
+        <div id="adjStage" class="stage">
+          <canvas id="adjCanvas"></canvas>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn sm primary" id="btnAuto">تلقائي</button>
+          <button class="btn sm" id="btnResetAdj">إعادة ضبط</button>
+          <button class="btn sm ghost" id="btnBackCorners">رجوع للحدود</button>
+        </div>
+        <div id="sliders"></div>
+        <div class="slider">
+          <div class="lab"><span>قص زيادة من الحواف</span><b id="trimVal">0%</b></div>
+          <input type="range" id="trim" min="0" max="6" step="0.2" value="0">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <label class="field" for="kindSel">نوع الصورة (المقاس اللي هيتطبع بيه)</label>
+      <select id="kindSel"></select>
+      <div class="grid2" style="margin-top:8px">
+        <div>
+          <label class="field" for="szW">العرض (سم)</label>
+          <input id="szW" type="number" step="0.1" min="1" max="21">
+        </div>
+        <div>
+          <label class="field" for="szH">الطول (سم)</label>
+          <input id="szH" type="number" step="0.1" min="1" max="29.7">
+        </div>
+      </div>
+      <p class="hint" style="margin-top:8px">مقاس الكارنيه أو أي بطاقة تانية: غيّره من العرض والطول.</p>
+    </div>
+  </section>
+
+  <!-- ============ 3) SHEET ============ -->
+  <section id="s-sheet" class="step">
+    <div class="step-sheet-grid">
+      <div>
+        <div class="card">
+          <div class="sheetwrap">
+            <div id="sheet" class="sheet">
+              <div class="guide v" id="gv"></div>
+              <div class="guide h" id="gh"></div>
+            </div>
+          </div>
+          <p class="hint" style="text-align:center;margin:10px 0 0">ورقة A4 — 21 × 29.7 سم. اسحب أي عنصر بصباعك لتحريكه.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>ضيف على الورقة</h2>
+          <div class="list" id="sheetPicker"></div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn sm" id="btnAddText">سطر فاضي / نص</button>
+            <button class="btn sm" id="btnAutoArrange">ترتيب تلقائي</button>
+          </div>
+        </div>
+
+        <div class="card" id="itemPanel">
+          <h2>العنصر المحدد</h2>
+          <p class="hint" id="itemEmpty">دوس على أي عنصر على الورقة عشان تعدّله.</p>
+          <div id="itemFields" style="display:none">
+            <div class="grid2">
+              <div><label class="field" for="itW">العرض (سم)</label><input id="itW" type="number" step="0.1" min="0.5"></div>
+              <div><label class="field" for="itH">الطول (سم)</label><input id="itH" type="number" step="0.1" min="0.5"></div>
+              <div><label class="field" for="itX">من الشمال (سم)</label><input id="itX" type="number" step="0.1" min="0"></div>
+              <div><label class="field" for="itY">من فوق (سم)</label><input id="itY" type="number" step="0.1" min="0"></div>
+            </div>
+            <div id="itTextWrap" style="display:none;margin-top:8px">
+              <label class="field" for="itText">النص</label>
+              <input id="itText" type="text" placeholder="مثال: أحمد إبراهيم — 01000000000">
+              <div style="margin-top:8px">
+                <label class="field" for="itFs">حجم الخط (مم)</label>
+                <input id="itFs" type="number" step="0.2" min="1.5" max="20">
+              </div>
+            </div>
+            <div class="row" style="margin-top:10px">
+              <button class="btn sm" id="btnDup">تكرار</button>
+              <button class="btn sm" id="btnFront">قدّمه</button>
+              <button class="btn sm danger" id="btnDel">حذف</button>
+            </div>
+            <div class="split" style="margin-top:10px;gap:6px">
+              <input id="copies" type="number" min="1" max="40" value="1" style="width:78px">
+              <button class="btn sm" id="btnCopies" style="flex:1">اعمل نسخ بالعدد</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  الأداة لتجهيز أوراق صاحبها فقط.<br>
+  كل الصور بتتعالج جوه متصفحك — مفيش أي صورة بتترفع لأي سيرفر، ومفيش حسابات ولا تسجيل ولا دفع.
+</footer>
+
+<div class="bar" id="bar">
+  <button class="btn primary" id="barMain">التالي: تظبيط الصور</button>
+  <button class="btn" id="barPrint" style="display:none">طباعة</button>
+  <button class="btn" id="barPdf" style="display:none">تصدير PDF</button>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="busy" id="busy"><div class="box">جاري المعالجة…</div></div>
+
+<script>
+"use strict";
+/* =======================================================================
+   مطبعة الهوية — كل حاجة بتشتغل جوه المتصفح، مفيش أي طلب شبكة.
+   ======================================================================= */
+
+/* ---------- أدوات صغيرة ---------- */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+const uid = () => 'i' + Math.random().toString(36).slice(2, 9);
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const r1 = v => Math.round(v * 10) / 10;
+const MARGIN = 10;              // هامش الورقة بالسم
+const MM2PT = 72 / 25.4;
+
+let toastTimer = 0;
+function toast(msg, ms) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), ms || 2800);
+}
+function busy(on, msg) {
+  const b = $('#busy');
+  if (msg) b.querySelector('.box').textContent = msg;
+  b.classList.toggle('on', !!on);
+}
+
+/* ---------- المقاسات ---------- */
+const SIZES = {
+  id:      { label: 'الرقم القومي · 8.56 × 5.4 سم', w: 85.6, h: 54 },
+  lic:     { label: 'رخصة القيادة · 8.5 × 5.4 سم',  w: 85,   h: 54 },
+  student: { label: 'كارنيه طالب · 8.56 × 5.4 سم',  w: 85.6, h: 54 },
+  p3545:   { label: 'صورة شخصية · 3.5 × 4.5 سم',   w: 35,   h: 45 },
+  p34:     { label: 'صورة شخصية · 3 × 4 سم',       w: 30,   h: 40 }
+};
+
+/* ---------- الحالة ---------- */
+const S = {
+  imgs: [],       // صور المستخدم
+  items: [],      // عناصر ورقة A4
+  cur: null,      // id الصورة اللي بتتظبط
+  step: 'upload',
+  mode: 'corners',
+  sel: null,
+  z: 1
+};
+const cur = () => S.imgs.filter(i => i.id === S.cur)[0] || null;
+const findImg = id => S.imgs.filter(i => i.id === id)[0] || null;
+const findItem = id => S.items.filter(i => i.id === id)[0] || null;
+
+/* ---------- فتح الصور ---------- */
+function loadBitmap(file) {
+  return new Promise((res, rej) => {
+    if (window.createImageBitmap) {
+      createImageBitmap(file).then(res, () => fallback(file, res, rej));
+    } else fallback(file, res, rej);
+  });
+}
+function fallback(file, res, rej) {
+  const url = URL.createObjectURL(file);
+  const im = new Image();
+  im.onload = () => { res(im); setTimeout(() => URL.revokeObjectURL(url), 4000); };
+  im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('img')); };
+  im.src = url;
+}
+
+async function addFiles(list) {
+  const files = Array.prototype.slice.call(list || []);
+  if (!files.length) return;
+  busy(true, 'جاري فتح الصور…');
+  let first = null;
+  for (let k = 0; k < files.length; k++) {
+    const f = files[k];
+    if (!/^image\//.test(f.type || '')) continue;
+    try {
+      const bmp = await loadBitmap(f);
+      const iw = bmp.width || bmp.naturalWidth, ih = bmp.height || bmp.naturalHeight;
+      const max = 2200, sc = Math.min(1, max / Math.max(iw, ih));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(iw * sc));
+      c.height = Math.max(1, Math.round(ih * sc));
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      if (bmp.close) { try { bmp.close(); } catch (e) {} }
+      const rec = {
+        id: uid(), name: f.name || 'صورة', src: c, w: c.width, h: c.height,
+        corners: null, base: null, autoC: null, baked: null, bakedW: 0, bakedH: 0,
+        imgEl: null, kind: 'id', mm: { w: SIZES.id.w, h: SIZES.id.h },
+        adj: { br: 0, co: 0, sa: 0, sh: 0, trim: 0 }
+      };
+      rec.corners = detectCard(c);
+      S.imgs.push(rec);
+      if (!first) first = rec.id;
+    } catch (e) {
+      toast('مش قادر أفتح الصورة: ' + (f.name || ''));
+    }
+  }
+  busy(false);
+  if (first) {
+    S.cur = first;
+    renderAll();
+    if (S.step === 'upload') go('edit');
+  } else {
+    toast('مفيش صور اتضافت');
+  }
+}
+
+/* =======================================================================
+   كشف حدود البطاقة
+   ======================================================================= */
+function median(arr) {
+  if (!arr.length) return 0;
+  const a = arr.slice().sort((x, y) => x - y);
+  return a[Math.floor(a.length / 2)];
+}
+
+function detectCard(src) {
+  try {
+    const W = 340;
+    const sc = Math.min(1, W / Math.max(src.width, src.height));
+    const w = Math.max(40, Math.round(src.width * sc));
+    const h = Math.max(40, Math.round(src.height * sc));
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const cx = c.getContext('2d', { willReadFrequently: true });
+    cx.drawImage(src, 0, 0, w, h);
+    const d = cx.getImageData(0, 0, w, h).data;
+
+    // لون الخلفية = وسيط شريط الحدود
+    const strip = Math.max(2, Math.round(Math.min(w, h) * 0.025));
+    const rs = [], gs = [], bs = [];
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        if (x < strip || y < strip || x >= w - strip || y >= h - strip) {
+          const i = (y * w + x) * 4;
+          rs.push(d[i]); gs.push(d[i + 1]); bs.push(d[i + 2]);
+        }
+      }
+    }
+    const bg = [median(rs), median(gs), median(bs)];
+
+    const dist = new Float32Array(w * h);
+    let maxd = 0;
+    for (let p = 0, i = 0; p < w * h; p++, i += 4) {
+      const dr = d[i] - bg[0], dg = d[i + 1] - bg[1], db = d[i + 2] - bg[2];
+      const v = Math.sqrt(dr * dr + dg * dg + db * db);
+      dist[p] = v;
+      if (v > maxd) maxd = v;
+    }
+    if (maxd < 26) return null;
+
+    const T = Math.max(30, maxd * 0.34);
+    let mask = new Uint8Array(w * h);
+    for (let p = 0; p < w * h; p++) mask[p] = dist[p] > T ? 1 : 0;
+    mask = morph(mask, w, h);
+
+    const comp = biggestComponent(mask, w, h);
+    if (!comp || comp.area < w * h * 0.05) return null;
+
+    const m = new Uint8Array(w * h);
+    for (let p = 0; p < w * h; p++) if (comp.lab[p] === comp.id) m[p] = 1;
+
+    let quad = quadFromMask(m, w, h);
+    if (!quad) return null;
+
+    // رجّع لإحداثيات الصورة الأصلية
+    const inv = 1 / sc;
+    quad = quad.map(pt => [clamp(pt[0] * inv, 0, src.width), clamp(pt[1] * inv, 0, src.height)]);
+
+    const area = Math.abs(polyArea(quad));
+    if (area < src.width * src.height * 0.04) return null;
+    return quad;
+  } catch (e) {
+    return null;
+  }
+}
+
+function morph(mask, w, h) {
+  // فتح بسيط (إزالة النقط) ثم قفل بسيط (توصيل الفجوات)
+  const er = new Uint8Array(w * h), di = new Uint8Array(w * h);
+  for (let y = 1; y < h - 1; y++) {
+    for (let x = 1; x < w - 1; x++) {
+      const p = y * w + x;
+      let on = 1;
+      if (!mask[p - 1] || !mask[p + 1] || !mask[p - w] || !mask[p + w]) on = 0;
+      er[p] = on;
+    }
+  }
+  for (let y = 1; y < h - 1; y++) {
+    for (let x = 1; x < w - 1; x++) {
+      const p = y * w + x;
+      let on = 0;
+      if (er[p] || er[p - 1] || er[p + 1] || er[p - w] || er[p + w]) on = 1;
+      di[p] = on;
+    }
+  }
+  return di;
+}
+
+function biggestComponent(mask, w, h) {
+  const lab = new Int32Array(w * h);
+  const stack = new Int32Array(w * h);
+  let best = 0, bestArea = 0, id = 0;
+  for (let p = 0; p < w * h; p++) {
+    if (!mask[p] || lab[p]) continue;
+    id++;
+    let sp = 0, area = 0;
+    stack[sp++] = p; lab[p] = id;
+    while (sp > 0) {
+      const q = stack[--sp]; area++;
+      const x = q % w, y = (q - x) / w;
+      if (x > 0) { const n = q - 1; if (mask[n] && !lab[n]) { lab[n] = id; stack[sp++] = n; } }
+      if (x < w - 1) { const n = q + 1; if (mask[n] && !lab[n]) { lab[n] = id; stack[sp++] = n; } }
+      if (y > 0) { const n = q - w; if (mask[n] && !lab[n]) { lab[n] = id; stack[sp++] = n; } }
+      if (y < h - 1) { const n = q + w; if (mask[n] && !lab[n]) { lab[n] = id; stack[sp++] = n; } }
+    }
+    if (area > bestArea) { bestArea = area; best = id; }
+  }
+  return best ? { lab: lab, id: best, area: bestArea } : null;
+}
+
+function polyArea(q) {
+  let a = 0;
+  for (let i = 0; i < q.length; i++) {
+    const p = q[i], n = q[(i + 1) % q.length];
+    a += p[0] * n[1] - n[0] * p[1];
+  }
+  return a / 2;
+}
+
+function lsFit(pairs) {
+  // v = a*u + b
+  const n = pairs.length;
+  if (n < 6) return null;
+  let su = 0, sv = 0, suu = 0, suv = 0;
+  for (let i = 0; i < n; i++) {
+    const u = pairs[i][0], v = pairs[i][1];
+    su += u; sv += v; suu += u * u; suv += u * v;
+  }
+  const den = n * suu - su * su;
+  if (Math.abs(den) < 1e-6) return null;
+  let a = (n * suv - su * sv) / den;
+  let b = (sv - a * su) / n;
+  // استبعاد النقط الشاذة مرة واحدة
+  const keep = [];
+  for (let i = 0; i < n; i++) {
+    if (Math.abs(pairs[i][1] - (a * pairs[i][0] + b)) < 3.5) keep.push(pairs[i]);
+  }
+  if (keep.length >= 6 && keep.length < n) {
+    const k = keep.length;
+    su = sv = suu = suv = 0;
+    for (let i = 0; i < k; i++) {
+      const u = keep[i][0], v = keep[i][1];
+      su += u; sv += v; suu += u * u; suv += u * v;
+    }
+    const den2 = k * suu - su * su;
+    if (Math.abs(den2) > 1e-6) {
+      a = (k * suv - su * sv) / den2;
+      b = (sv - a * su) / k;
+    }
+  }
+  return { a: a, b: b };
+}
+
+function boundarySets(m, w, h) {
+  const top = [], bottom = [], left = [], right = [];
+  for (let x = 0; x < w; x++) {
+    let ty = -1, by = -1;
+    for (let y = 0; y < h; y++) {
+      if (m[y * w + x]) { if (ty < 0) ty = y; by = y; }
+    }
+    if (ty >= 0) { top.push([x, ty]); bottom.push([x, by]); }
+  }
+  for (let y = 0; y < h; y++) {
+    let lx = -1, rx = -1;
+    for (let x = 0; x < w; x++) {
+      if (m[y * w + x]) { if (lx < 0) lx = x; rx = x; }
+    }
+    if (lx >= 0) { left.push([lx, y]); right.push([rx, y]); }
+  }
+  return { top: top, bottom: bottom, left: left, right: right };
+}
+
+function extremePoints(m, w, h) {
+  let tl = null, tr = null, br = null, bl = null;
+  let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (!m[y * w + x]) continue;
+      const s = x + y, df = x - y;
+      if (s < a) { a = s; tl = [x, y]; }
+      if (s > b) { b = s; br = [x, y]; }
+      if (df > d) { d = df; tr = [x, y]; }
+      if (df < c) { c = df; bl = [x, y]; }
+    }
+  }
+  if (!tl || !tr || !br || !bl) return null;
+  return [tl, tr, br, bl];
+}
+
+function distToSeg(p, a, b) {
+  const vx = b[0] - a[0], vy = b[1] - a[1];
+  const L = vx * vx + vy * vy || 1;
+  let t = ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / L;
+  t = clamp(t, 0, 1);
+  const px = a[0] + t * vx, py = a[1] + t * vy;
+  const dx = p[0] - px, dy = p[1] - py;
+  return { d: Math.sqrt(dx * dx + dy * dy), t: t };
+}
+
+function fitEdgeLine(pts, a, b) {
+  const sel = [];
+  for (let i = 0; i < pts.length; i++) {
+    const r = distToSeg(pts[i], a, b);
+    if (r.t > 0.08 && r.t < 0.92 && r.d < 5) sel.push(pts[i]);
+  }
+  if (sel.length < 8) return null;
+  let minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9;
+  for (let i = 0; i < sel.length; i++) {
+    const p = sel[i];
+    if (p[0] < minx) minx = p[0];
+    if (p[0] > maxx) maxx = p[0];
+    if (p[1] < miny) miny = p[1];
+    if (p[1] > maxy) maxy = p[1];
+  }
+  const horiz = (maxx - minx) >= (maxy - miny);
+  const pairs = sel.map(p => (horiz ? [p[0], p[1]] : [p[1], p[0]]));
+  const f = lsFit(pairs);
+  if (!f) return null;
+  return { a: f.a, b: f.b, horiz: horiz };
+}
+
+function interLines(L1, L2) {
+  let x, y;
+  if (L1.horiz && L2.horiz) {
+    const d = L1.a - L2.a;
+    if (Math.abs(d) < 1e-6) return null;
+    x = (L2.b - L1.b) / d;
+    y = L1.a * x + L1.b;
+  } else if (!L1.horiz && !L2.horiz) {
+    const d = L1.a - L2.a;
+    if (Math.abs(d) < 1e-6) return null;
+    y = (L2.b - L1.b) / d;
+    x = L1.a * y + L1.b;
+  } else {
+    const H = L1.horiz ? L1 : L2, V = L1.horiz ? L2 : L1;
+    const den = 1 - V.a * H.a;
+    if (Math.abs(den) < 1e-6) return null;
+    x = (V.a * H.b + V.b) / den;
+    y = H.a * x + H.b;
+  }
+  if (!isFinite(x) || !isFinite(y)) return null;
+  return [x, y];
+}
+
+function quadFromMask(m, w, h) {
+  const ext = extremePoints(m, w, h);
+  if (!ext) return null;
+  const sets = boundarySets(m, w, h);
+  const lines = [
+    fitEdgeLine(sets.top, ext[0], ext[1]),
+    fitEdgeLine(sets.right, ext[1], ext[2]),
+    fitEdgeLine(sets.bottom, ext[2], ext[3]),
+    fitEdgeLine(sets.left, ext[3], ext[0])
+  ];
+  const q = [];
+  for (let i = 0; i < 4; i++) {
+    const L1 = lines[i], L2 = lines[(i + 3) % 4];
+    let p = null;
+    if (L1 && L2) p = interLines(L1, L2);
+    q.push(p || ext[i]);
+  }
+  if (!validQuad(q, w, h)) return validQuad(ext, w, h) ? ext : null;
+  return q;
+}
+
+function validQuad(q, w, h) {
+  const ar = Math.abs(polyArea(q));
+  if (ar < w * h * 0.05) return false;
+  // كل النقط جوه حدود معقولة
+  for (let i = 0; i < 4; i++) {
+    if (q[i][0] < -w * 0.06 || q[i][0] > w * 1.06) return false;
+    if (q[i][1] < -h * 0.06 || q[i][1] > h * 1.06) return false;
+  }
+  // محدب: كل حاصل ضرب اتجاهي بنفس الإشارة
+  let sign = 0;
+  for (let i = 0; i < 4; i++) {
+    const p = q[i], n = q[(i + 1) % 4], m = q[(i + 2) % 4];
+    const cr = (n[0] - p[0]) * (m[1] - n[1]) - (n[1] - p[1]) * (m[0] - n[0]);
+    if (Math.abs(cr) < 1e-6) return false;
+    const sg = cr > 0 ? 1 : -1;
+    if (sign === 0) sign = sg;
+    else if (sg !== sign) return false;
+  }
+  return true;
+}
+
+/* =======================================================================
+   تصحيح المنظور (Homography)
+   ======================================================================= */
+function solve8(A, b) {
+  // حذف جاوس على 8 معادلات
+  const n = 8;
+  for (let i = 0; i < n; i++) {
+    let piv = i;
+    for (let k = i + 1; k < n; k++) if (Math.abs(A[k][i]) > Math.abs(A[piv][i])) piv = k;
+    if (Math.abs(A[piv][i]) < 1e-9) return null;
+    if (piv !== i) { const t = A[i]; A[i] = A[piv]; A[piv] = t; const tb = b[i]; b[i] = b[piv]; b[piv] = tb; }
+    for (let k = i + 1; k < n; k++) {
+      const f = A[k][i] / A[i][i];
+      if (!f) continue;
+      for (let j = i; j < n; j++) A[k][j] -= f * A[i][j];
+      b[k] -= f * b[i];
+    }
+  }
+  const x = new Array(n);
+  for (let i = n - 1; i >= 0; i--) {
+    let s = b[i];
+    for (let j = i + 1; j < n; j++) s -= A[i][j] * x[j];
+    x[i] = s / A[i][i];
+  }
+  return x;
+}
+
+function homography(dst, src) {
+  // بترجع H بتحوّل نقط dst → src
+  const A = [], b = [];
+  for (let i = 0; i < 4; i++) {
+    const X = dst[i][0], Y = dst[i][1], x = src[i][0], y = src[i][1];
+    A.push([X, Y, 1, 0, 0, 0, -x * X, -x * Y]); b.push(x);
+    A.push([0, 0, 0, X, Y, 1, -y * X, -y * Y]); b.push(y);
+  }
+  return solve8(A, b);
+}
+
+function warpTo(srcCanvas, corners, outW, outH) {
+  const out = document.createElement('canvas');
+  out.width = outW; out.height = outH;
+  const octx = out.getContext('2d', { willReadFrequently: true });
+  const sctx = srcCanvas.getContext('2d', { willReadFrequently: true });
+  const sw = srcCanvas.width, sh = srcCanvas.height;
+  const sd = sctx.getImageData(0, 0, sw, sh).data;
+  const h = homography([[0, 0], [outW, 0], [outW, outH], [0, outH]], corners);
+  if (!h) return null;
+  const od = octx.createImageData(outW, outH);
+  const dd = od.data;
+  for (let y = 0; y < outH; y++) {
+    for (let x = 0; x < outW; x++) {
+      const den = h[6] * x + h[7] * y + 1;
+      const sx = (h[0] * x + h[1] * y + h[2]) / den;
+      const sy = (h[3] * x + h[4] * y + h[5]) / den;
+      const i = (y * outW + x) * 4;
+      if (sx < 0 || sy < 0 || sx > sw - 1 || sy > sh - 1) {
+        dd[i] = dd[i + 1] = dd[i + 2] = 255; dd[i + 3] = 255; continue;
+      }
+      const x0 = sx | 0, y0 = sy | 0;
+      const x1 = Math.min(x0 + 1, sw - 1), y1 = Math.min(y0 + 1, sh - 1);
+      const fx = sx - x0, fy = sy - y0;
+      const p00 = (y0 * sw + x0) * 4, p10 = (y0 * sw + x1) * 4;
+      const p01 = (y1 * sw + x0) * 4, p11 = (y1 * sw + x1) * 4;
+      for (let k = 0; k < 3; k++) {
+        const top = sd[p00 + k] + (sd[p10 + k] - sd[p00 + k]) * fx;
+        const bot = sd[p01 + k] + (sd[p11 + k] - sd[p01 + k]) * fx;
+        dd[i + k] = top + (bot - top) * fy;
+      }
+      dd[i + 3] = 255;
+    }
+  }
+  octx.putImageData(od, 0, 0);
+  return out;
+}
+
+/* =======================================================================
+   الضبط والتحسين
+   ======================================================================= */
+function sharpen(d, w, h, amt) {
+  const a = amt * 0.7;
+  const k0 = 1 + 4 * a, k1 = -a;
+  const src = new Uint8ClampedArray(d);
+  const row = w * 4;
+  for (let y = 1; y < h - 1; y++) {
+    for (let x = 1; x < w - 1; x++) {
+      const i = (y * w + x) * 4;
+      for (let c = 0; c < 3; c++) {
+        d[i + c] = src[i + c] * k0 + (src[i - 4 + c] + src[i + 4 + c] + src[i - row + c] + src[i + row + c]) * k1;
+      }
+    }
+  }
+}
+
+function autoEnhance(base) {
+  const c = document.createElement('canvas');
+  c.width = base.width; c.height = base.height;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.drawImage(base, 0, 0);
+  const id = x.getImageData(0, 0, c.width, c.height);
+  const d = id.data;
+  const n = d.length / 4;
+  let sr = 0, sg = 0, sb = 0;
+  const hist = new Uint32Array(256);
+  for (let i = 0; i < d.length; i += 4) {
+    sr += d[i]; sg += d[i + 1]; sb += d[i + 2];
+    const l = (d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114) | 0;
+    hist[l < 0 ? 0 : l > 255 ? 255 : l]++;
+  }
+  const mr = sr / n || 1, mg = sg / n || 1, mb = sb / n || 1;
+  const gm = (mr + mg + mb) / 3;
+  const kr = clamp(gm / mr, 0.88, 1.14);
+  const kg = clamp(gm / mg, 0.88, 1.14);
+  const kb = clamp(gm / mb, 0.88, 1.14);
+
+  let lo = 0, hi = 255, acc = 0;
+  const loT = n * 0.006, hiT = n * 0.005;
+  for (let i = 0; i < 256; i++) { acc += hist[i]; if (acc >= loT) { lo = i; break; } }
+  acc = 0;
+  for (let i = 255; i >= 0; i--) { acc += hist[i]; if (acc >= hiT) { hi = i; break; } }
+  if (hi - lo < 45) { lo = 0; hi = 255; }
+  const span = Math.max(1, hi - lo);
+
+  const lutR = new Uint8Array(256), lutG = new Uint8Array(256), lutB = new Uint8Array(256);
+  for (let v = 0; v < 256; v++) {
+    lutR[v] = clamp(((v * kr) - lo) / span, 0, 1) * 255;
+    lutG[v] = clamp(((v * kg) - lo) / span, 0, 1) * 255;
+    lutB[v] = clamp(((v * kb) - lo) / span, 0, 1) * 255;
+  }
+  for (let i = 0; i < d.length; i += 4) {
+    d[i] = lutR[d[i]]; d[i + 1] = lutG[d[i + 1]]; d[i + 2] = lutB[d[i + 2]];
+  }
+  x.putImageData(id, 0, 0);
+  // حدة خفيفة بعد التحسين
+  const id2 = x.getImageData(0, 0, c.width, c.height);
+  sharpen(id2.data, c.width, c.height, 0.35);
+  x.putImageData(id2, 0, 0);
+  return c;
+}
+
+function effBase(rec) {
+  return rec.autoC || rec.base;
+}
+
+function bakeCanvas(rec) {
+  const base = effBase(rec);
+  const a = rec.adj;
+  const c = document.createElement('canvas');
+  c.width = base.width; c.height = base.height;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.filter = 'brightness(' + (1 + a.br / 100) + ') contrast(' + (1 + a.co / 100) + ') saturate(' + (1 + a.sa / 100) + ')';
+  x.drawImage(base, 0, 0);
+  x.filter = 'none';
+  if (a.sh > 0) {
+    const id = x.getImageData(0, 0, c.width, c.height);
+    sharpen(id.data, c.width, c.height, a.sh / 100);
+    x.putImageData(id, 0, 0);
+  }
+  const t = a.trim || 0;
+  if (t > 0.01) {
+    const ix = c.width * t / 100, iy = c.height * t / 100;
+    const c2 = document.createElement('canvas');
+    c2.width = Math.max(40, Math.round(c.width - 2 * ix));
+    c2.height = Math.max(40, Math.round(c.height - 2 * iy));
+    c2.getContext('2d').drawImage(c, ix, iy, c2.width, c2.height, 0, 0, c2.width, c2.height);
+    return c2;
+  }
+  return c;
+}
+/* =======================================================================
+   التنقل والحالة العامة
+   ======================================================================= */
+function go(step) {
+  S.step = step;
+  ['upload', 'edit', 'sheet'].forEach(k => {
+    $('#s-' + k).classList.toggle('on', k === step);
+  });
+  $('#tabUpload').classList.toggle('on', step === 'upload');
+  $('#tabEdit').classList.toggle('on', step === 'edit');
+  $('#tabSheet').classList.toggle('on', step === 'sheet');
+  $('#tabEdit').disabled = !S.imgs.length;
+  $('#tabSheet').disabled = !S.items.length;
+  updateBar();
+  if (step === 'edit') renderEditor();
+  if (step === 'sheet') renderSheet();
+  window.scrollTo(0, 0);
+}
+
+function updateBar() {
+  const main = $('#barMain');
+  const pr = $('#barPrint');
+  if (S.step === 'upload') {
+    main.style.display = '';
+    main.textContent = 'التالي: تظبيط الصور';
+    main.disabled = !S.imgs.length;
+    pr.style.display = 'none';
+  } else if (S.step === 'edit') {
+    main.style.display = '';
+    main.textContent = 'ضيف الورقة';
+    main.disabled = !cur();
+    pr.style.display = 'none';
+  } else {
+    main.style.display = '';
+    main.textContent = 'تصدير PDF';
+    main.disabled = !S.items.length;
+    pr.style.display = '';
+  }
+}
+
+function renderAll() {
+  renderUploadList();
+  updateBar();
+  if (S.step === 'edit') renderEditor();
+  if (S.step === 'sheet') renderSheet();
+}
+
+/* =======================================================================
+   خطوة 1: قائمة الصور
+   ======================================================================= */
+function renderUploadList() {
+  $('#imgCount').textContent = S.imgs.length;
+  const box = $('#uploadList');
+  box.innerHTML = '';
+  if (!S.imgs.length) {
+    box.innerHTML = '<div class="empty">لسه مفيش صور. ابدأ بصورة البطاقة من الكاميرا أو من المعرض.</div>';
+    return;
+  }
+  S.imgs.forEach(rec => {
+    const d = document.createElement('div');
+    d.className = 'thumb';
+    const im = document.createElement('img');
+    im.className = 'im';
+    im.src = rec.src.toDataURL('image/jpeg', 0.6);
+    im.alt = '';
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.innerHTML = '<span>' + (rec.corners ? 'حدود متكشفة' : 'حدود يدوية') + '</span><span>' + SIZES[rec.kind].label.split('—')[0].trim() + '</span>';
+    const acts = document.createElement('div');
+    acts.className = 'acts';
+    const b1 = document.createElement('button');
+    b1.className = 'btn sm';
+    b1.textContent = 'تظبيط';
+    b1.onclick = () => { S.cur = rec.id; go('edit'); };
+    const b2 = document.createElement('button');
+    b2.className = 'btn sm danger';
+    b2.textContent = 'حذف';
+    b2.onclick = () => {
+      S.imgs = S.imgs.filter(x => x.id !== rec.id);
+      S.items = S.items.filter(it => it.imgId !== rec.id);
+      if (S.cur === rec.id) S.cur = S.imgs.length ? S.imgs[0].id : null;
+      if (!S.imgs.length) go('upload');
+      renderAll();
+    };
+    acts.appendChild(b1); acts.appendChild(b2);
+    d.appendChild(im); d.appendChild(meta); d.appendChild(acts);
+    box.appendChild(d);
+  });
+}
+
+/* =======================================================================
+   خطوة 2: المحرر
+   ======================================================================= */
+function renderEditor() {
+  renderStrip();
+  const rec = cur();
+  if (!rec) { go('upload'); return; }
+  $('#kindSel').value = rec.kind;
+  $('#szW').value = r2(rec.mm.w / 10);
+  $('#szH').value = r2(rec.mm.h / 10);
+  setMode(S.mode);
+}
+function r2(v) { return Math.round(v * 100) / 100; }
+
+function renderStrip() {
+  const box = $('#editStrip');
+  box.innerHTML = '';
+  S.imgs.forEach(rec => {
+    const d = document.createElement('div');
+    d.className = 'thumb' + (rec.id === S.cur ? ' act' : '');
+    const im = document.createElement('img');
+    im.className = 'im';
+    im.src = rec.src.toDataURL('image/jpeg', 0.5);
+    im.alt = '';
+    d.appendChild(im);
+    d.onclick = () => { S.cur = rec.id; S.mode = rec.base ? 'adjust' : 'corners'; renderEditor(); };
+    box.appendChild(d);
+  });
+}
+
+function setMode(m) {
+  S.mode = m;
+  $('#segCorners').classList.toggle('on', m === 'corners');
+  $('#segAdjust').classList.toggle('on', m === 'adjust');
+  $('#paneCorners').style.display = m === 'corners' ? '' : 'none';
+  $('#paneAdjust').style.display = m === 'adjust' ? '' : 'none';
+  if (m === 'corners') drawEditor();
+  else { syncSliders(); schedulePreview(); }
+}
+
+function defaultCorners(rec) {
+  const dx = rec.w * 0.08, dy = rec.h * 0.08;
+  return [[dx, dy], [rec.w - dx, dy], [rec.w - dx, rec.h - dy], [dx, rec.h - dy]];
+}
+
+function drawEditor(keepHandles) {
+  const rec = cur(); if (!rec) return;
+  if (!rec.corners) rec.corners = defaultCorners(rec);
+  const cv = $('#editCanvas');
+  const maxW = 900;
+  const sc = Math.min(1, maxW / rec.src.width);
+  cv.width = Math.round(rec.src.width * sc);
+  cv.height = Math.round(rec.src.height * sc);
+  const x = cv.getContext('2d');
+  x.drawImage(rec.src, 0, 0, cv.width, cv.height);
+  if (rec.corners && rec.corners.length === 4) {
+    x.save();
+    x.lineWidth = Math.max(2, cv.width / 320);
+    x.strokeStyle = 'rgba(56,211,159,.95)';
+    x.beginPath();
+    for (let i = 0; i < 4; i++) {
+      const X = rec.corners[i][0] * sc, Y = rec.corners[i][1] * sc;
+      if (i) x.lineTo(X, Y); else x.moveTo(X, Y);
+    }
+    x.closePath();
+    x.stroke();
+    x.restore();
+  }
+  if (!keepHandles) buildHandles();
+}
+
+function buildHandles() {
+  const rec = cur(); if (!rec) return;
+  const ov = $('#overlay');
+  ov.innerHTML = '';
+  ov.style.position = 'absolute';
+  ov.style.left = '0'; ov.style.top = '0'; ov.style.right = '0'; ov.style.bottom = '0';
+  for (let i = 0; i < 4; i++) {
+    const h = document.createElement('div');
+    h.className = 'corner';
+    h.dataset.i = i;
+    ov.appendChild(h);
+    h.addEventListener('pointerdown', ev => startCornerDrag(ev, i, h));
+  }
+  positionHandles();
+}
+
+function positionHandles() {
+  const rec = cur(); if (!rec || !rec.corners) return;
+  $$('#overlay .corner').forEach((h, i) => {
+    const p = rec.corners[i];
+    h.style.left = (p[0] / rec.src.width * 100) + '%';
+    h.style.top = (p[1] / rec.src.height * 100) + '%';
+  });
+}
+
+function startCornerDrag(ev, idx, el) {
+  ev.preventDefault();
+  const rec = cur(); if (!rec) return;
+  const rect = $('#stage').getBoundingClientRect();
+  const toSrc = (cx, cy) => [
+    clamp((cx - rect.left) / rect.width * rec.src.width, 0, rec.src.width),
+    clamp((cy - rect.top) / rect.height * rec.src.height, 0, rec.src.height)
+  ];
+  el.classList.add('on');
+  const mv = e2 => {
+    const p = toSrc(e2.clientX, e2.clientY);
+    rec.corners[idx] = p;
+    drawEditor(true);
+    positionHandles();
+    $$('#overlay .corner')[idx].classList.add('on');
+    showLoupe(p);
+  };
+  const up = () => {
+    document.removeEventListener('pointermove', mv);
+    document.removeEventListener('pointerup', up);
+    $('#loupe').style.display = 'none';
+    const cs = $$('#overlay .corner');
+    if (cs[idx]) cs[idx].classList.remove('on');
+  };
+  document.addEventListener('pointermove', mv, { passive: false });
+  document.addEventListener('pointerup', up);
+}
+
+function showLoupe(p) {
+  const rec = cur(); if (!rec) return;
+  const lc = $('#loupeCanvas');
+  const lx = lc.getContext('2d');
+  const z = 3, region = 192 / z;
+  lx.fillStyle = '#000';
+  lx.fillRect(0, 0, 192, 192);
+  lx.imageSmoothingEnabled = false;
+  lx.drawImage(rec.src, p[0] - region / 2, p[1] - region / 2, region, region, 0, 0, 192, 192);
+  lx.strokeStyle = '#ff3b30';
+  lx.lineWidth = 2;
+  lx.beginPath();
+  lx.moveTo(96, 78); lx.lineTo(96, 114);
+  lx.moveTo(78, 96); lx.lineTo(114, 96);
+  lx.stroke();
+  const l = $('#loupe');
+  l.style.display = 'block';
+  l.style.left = (p[0] / rec.src.width * 100) + '%';
+  l.style.top = (p[1] / rec.src.height * 100) + '%';
+  l.style.transform = 'translate(-50%,-135%)';
+}
+
+/* ---------- لوحة الضبط ---------- */
+const ADJ = [
+  { k: 'br', n: 'السطوع', min: -60, max: 60 },
+  { k: 'co', n: 'التباين', min: -50, max: 60 },
+  { k: 'sa', n: 'التشبع', min: -60, max: 60 },
+  { k: 'sh', n: 'الحدّة', min: 0, max: 100 }
+];
+
+function buildSliders() {
+  const box = $('#sliders');
+  box.innerHTML = '';
+  ADJ.forEach(a => {
+    const d = document.createElement('div');
+    d.className = 'slider';
+    const lab = document.createElement('div');
+    lab.className = 'lab';
+    const s1 = document.createElement('span'); s1.textContent = a.n;
+    const s2 = document.createElement('b'); s2.textContent = '0';
+    lab.appendChild(s1); lab.appendChild(s2);
+    const inp = document.createElement('input');
+    inp.type = 'range'; inp.min = a.min; inp.max = a.max; inp.step = 1; inp.value = 0;
+    inp.addEventListener('input', () => {
+      const rec = cur(); if (!rec) return;
+      rec.adj[a.k] = +inp.value;
+      s2.textContent = inp.value;
+      schedulePreview();
+    });
+    d.appendChild(lab); d.appendChild(inp);
+    box.appendChild(d);
+    a.el = inp; a.valEl = s2;
+  });
+}
+
+function syncSliders() {
+  const rec = cur(); if (!rec) return;
+  ADJ.forEach(a => {
+    if (!a.el) return;
+    a.el.value = rec.adj[a.k];
+    a.valEl.textContent = rec.adj[a.k];
+  });
+  $('#trim').value = rec.adj.trim;
+  $('#trimVal').textContent = r1(rec.adj.trim) + '%';
+}
+
+let prevPending = false;
+function schedulePreview() {
+  if (prevPending) return;
+  prevPending = true;
+  requestAnimationFrame(() => { prevPending = false; drawAdj(); });
+}
+
+function drawAdj() {
+  const rec = cur(); if (!rec || !rec.base) return;
+  const pv = $('#adjCanvas');
+  const maxW = 820;
+  const sc = Math.min(1, maxW / rec.base.width);
+  pv.width = Math.round(rec.base.width * sc);
+  pv.height = Math.round(rec.base.height * sc);
+  const x = pv.getContext('2d', { willReadFrequently: true });
+  const a = rec.adj;
+  const base = effBase(rec);
+  x.filter = 'brightness(' + (1 + a.br / 100) + ') contrast(' + (1 + a.co / 100) + ') saturate(' + (1 + a.sa / 100) + ')';
+  x.drawImage(base, 0, 0, pv.width, pv.height);
+  x.filter = 'none';
+  if (a.sh > 0) {
+    const id = x.getImageData(0, 0, pv.width, pv.height);
+    sharpen(id.data, pv.width, pv.height, a.sh / 100);
+    x.putImageData(id, 0, 0);
+  }
+}
+
+/* ---------- تنفيذ القص ---------- */
+function doWarp() {
+  const rec = cur(); if (!rec) return;
+  if (!rec.corners) rec.corners = defaultCorners(rec);
+  const outW = clamp(Math.round(rec.mm.w / 25.4 * 300), 300, 2200);
+  const outH = Math.round(outW * rec.mm.h / rec.mm.w);
+  busy(true, 'جاري القص وتصحيح المنظور…');
+  setTimeout(() => {
+    let out = null;
+    try { out = warpTo(rec.src, rec.corners, outW, outH); } catch (e) { out = null; }
+    busy(false);
+    if (!out) { toast('مش قادر أقص الصورة، جرّب ترجّع الزوايا'); return; }
+    rec.base = out;
+    rec.autoC = null;
+    rec.adj = { br: 0, co: 0, sa: 0, sh: 0, trim: 0 };
+    rec.baked = null;
+    setMode('adjust');
+    toast('تم القص. ظبّط الإضاءة أو دوس «تلقائي».');
+  }, 30);
+}
+
+function bakeRec(rec) {
+  const c = bakeCanvas(rec);
+  rec.baked = c.toDataURL('image/jpeg', 0.93);
+  rec.bakedW = c.width;
+  rec.bakedH = c.height;
+  return rec.baked;
+}
+/* =======================================================================
+   خطوة 3: ورقة A4
+   ======================================================================= */
+function placeEl(it) {
+  const d = $('.it[data-id="' + it.id + '"]');
+  if (!d) return;
+  d.style.left = (it.x / 210 * 100) + '%';
+  d.style.top = (it.y / 297 * 100) + '%';
+  d.style.width = (it.w / 210 * 100) + '%';
+  d.style.height = (it.h / 297 * 100) + '%';
+  d.style.zIndex = it.z;
+}
+
+function syncSheetScale() {
+  const sh = $('#sheet');
+  const rect = sh.getBoundingClientRect();
+  if (rect.height > 0) sh.style.fontSize = (rect.height / 297) + 'px';
+  $$('.it.txt').forEach(d => {
+    const it = findItem(d.dataset.id);
+    if (it) d.style.fontSize = it.fs + 'em';
+  });
+}
+
+function renderSheet() {
+  const sheet = $('#sheet');
+  $$('.it', sheet).forEach(n => n.parentNode.removeChild(n));
+  S.items.sort((a, b) => a.z - b.z).forEach(it => {
+    const d = document.createElement('div');
+    d.className = 'it' + (it.type === 'text' ? ' txt' : '') + (S.sel === it.id ? ' sel' : '');
+    d.dataset.id = it.id;
+    if (it.type === 'img') {
+      const im = document.createElement('img');
+      im.src = it.src;
+      im.alt = '';
+      d.appendChild(im);
+    } else {
+      const sp = document.createElement('span');
+      sp.className = 'tx';
+      sp.textContent = it.text || 'نص';
+      d.appendChild(sp);
+    }
+    const rz = document.createElement('div');
+    rz.className = 'rz';
+    d.appendChild(rz);
+    sheet.appendChild(d);
+    placeEl(it);
+    bindItemDrag(d, it);
+    bindResize(rz, it, d);
+  });
+  renderSheetPicker();
+  renderItemPanel();
+  syncSheetScale();
+}
+
+function renderSheetPicker() {
+  const box = $('#sheetPicker');
+  box.innerHTML = '';
+  if (!S.imgs.length) {
+    box.innerHTML = '<div class="empty">مفيش صور مرفوعة.</div>';
+    return;
+  }
+  S.imgs.forEach(rec => {
+    const row = document.createElement('div');
+    row.className = 'listrow';
+    const im = document.createElement('img');
+    im.src = rec.src.toDataURL('image/jpeg', 0.5);
+    im.alt = '';
+    const nm = document.createElement('div');
+    nm.className = 'nm';
+    nm.textContent = SIZES[rec.kind].label.split('—')[0].trim() + ' · ' + r2(rec.mm.w / 10) + '×' + r2(rec.mm.h / 10);
+    const b = document.createElement('button');
+    b.className = 'btn sm';
+    b.textContent = 'ضيف';
+    b.onclick = () => { addImageItem(rec); };
+    row.appendChild(im); row.appendChild(nm); row.appendChild(b);
+    box.appendChild(row);
+  });
+}
+
+function selectItem(id) {
+  S.sel = id;
+  $$('#sheet .it').forEach(d => d.classList.toggle('sel', d.dataset.id === id));
+  renderItemPanel();
+}
+
+async function addImageItem(rec) {
+  if (!rec.base) { toast('اعمل قص للصورة الأول'); return; }
+  bakeRec(rec);
+  // لو نفس الصورة موجودة على الورقة، حدّث نسخها
+  const same = S.items.filter(it => it.imgId === rec.id);
+  same.forEach(it => {
+    it.src = rec.baked;
+    it.el = new Image();
+    it.el.src = rec.baked;
+  });
+  const it = {
+    id: uid(), type: 'img', imgId: rec.id, src: rec.baked,
+    x: MARGIN, y: MARGIN, w: rec.mm.w, h: rec.mm.h, z: ++S.z, el: new Image()
+  };
+  it.el.src = rec.baked;
+  const n = S.items.length;
+  it.x = MARGIN + (n % 3) * 4;
+  it.y = MARGIN + (n % 6) * 4;
+  S.items.push(it);
+  S.sel = it.id;
+  renderSheet();
+  updateBar();
+  toast('اتضافت على الورقة');
+}
+
+function addTextItem() {
+  const it = {
+    id: uid(), type: 'text', text: 'اسم / رقم', x: MARGIN, y: 270,
+    w: 90, h: 9, fs: 4, z: ++S.z
+  };
+  S.items.push(it);
+  S.sel = it.id;
+  renderSheet();
+  updateBar();
+}
+
+function bindItemDrag(d, it) {
+  d.addEventListener('pointerdown', ev => {
+    if (ev.target.classList.contains('rz')) return;
+    ev.preventDefault();
+    selectItem(it.id);
+    const rect = $('#sheet').getBoundingClientRect();
+    const mx = 210 / rect.width, my = 297 / rect.height;
+    const sx = ev.clientX, sy = ev.clientY, ox = it.x, oy = it.y;
+    let moved = false;
+    const mv = e2 => {
+      let nx = ox + (e2.clientX - sx) * mx;
+      let ny = oy + (e2.clientY - sy) * my;
+      nx = Math.round(nx * 2) / 2;
+      ny = Math.round(ny * 2) / 2;
+      nx = clamp(nx, -it.w + 6, 210 - 6);
+      ny = clamp(ny, -it.h + 6, 297 - 6);
+      it.x = nx; it.y = ny;
+      placeEl(it);
+      guides(it);
+      moved = true;
+    };
+    const up = () => {
+      document.removeEventListener('pointermove', mv);
+      document.removeEventListener('pointerup', up);
+      hideGuides();
+      if (moved) renderItemPanel();
+    };
+    document.addEventListener('pointermove', mv, { passive: false });
+    document.addEventListener('pointerup', up);
+  });
+}
+
+function bindResize(rz, it, d) {
+  rz.addEventListener('pointerdown', ev => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    selectItem(it.id);
+    const rect = $('#sheet').getBoundingClientRect();
+    const mx = 210 / rect.width, my = 297 / rect.height;
+    const sx = ev.clientX, sy = ev.clientY;
+    const ow = it.w, oh = it.h, ox = it.x;
+    const ratio = ow / oh;
+    const mv = e2 => {
+      const dx = (e2.clientX - sx) * mx;
+      let nw = ow - dx;
+      nw = clamp(nw, 4, 210);
+      let nh = nw / ratio;
+      if (nh > 297) { nh = 297; nw = nh * ratio; }
+      it.w = r1(nw); it.h = r1(nh);
+      it.x = r1(ox + (ow - it.w));
+      placeEl(it);
+    };
+    const up = () => {
+      document.removeEventListener('pointermove', mv);
+      document.removeEventListener('pointerup', up);
+      renderItemPanel();
+    };
+    document.addEventListener('pointermove', mv, { passive: false });
+    document.addEventListener('pointerup', up);
+  });
+}
+
+function guides(it) {
+  const gv = $('#gv'), gh = $('#gh');
+  const cx = it.x + it.w / 2, cy = it.y + it.h / 2;
+  gv.style.display = Math.abs(cx - 105) < 1.6 ? 'block' : 'none';
+  gh.style.display = Math.abs(cy - 148.5) < 1.6 ? 'block' : 'none';
+}
+function hideGuides() {
+  $('#gv').style.display = 'none';
+  $('#gh').style.display = 'none';
+}
+
+function renderItemPanel() {
+  const it = S.sel ? findItem(S.sel) : null;
+  $('#itemEmpty').style.display = it ? 'none' : '';
+  $('#itemFields').style.display = it ? '' : 'none';
+  if (!it) return;
+  $('#itW').value = r2(it.w / 10);
+  $('#itH').value = r2(it.h / 10);
+  $('#itX').value = r2(it.x / 10);
+  $('#itY').value = r2(it.y / 10);
+  $('#itTextWrap').style.display = it.type === 'text' ? '' : 'none';
+  if (it.type === 'text') {
+    $('#itText').value = it.text || '';
+    $('#itFs').value = it.fs;
+  }
+}
+
+function autoArrange() {
+  const M = MARGIN, G = 3;
+  let x = M, y = M, rowH = 0, over = false;
+  S.items.sort((a, b) => a.z - b.z).forEach(it => {
+    if (x + it.w > 210 - M + 0.01) { x = M; y += rowH + G; rowH = 0; }
+    it.x = r1(x); it.y = r1(y);
+    x += it.w + G;
+    rowH = Math.max(rowH, it.h);
+    if (y + it.h > 297 - M + 0.01) over = true;
+  });
+  renderSheet();
+  if (over) toast('العناصر أكتر من الورقة — شيل شوية أو صغّرهم');
+}
+
+function duplicateSelected() {
+  const it = S.sel ? findItem(S.sel) : null;
+  if (!it) { toast('اختار عنصر الأول'); return; }
+  const copy = JSON.parse(JSON.stringify({ id: it.id, type: it.type, imgId: it.imgId, src: it.src, text: it.text, fs: it.fs, x: it.x, y: it.y, w: it.w, h: it.h }));
+  copy.id = uid();
+  copy.x = clamp(it.x + 4, 0, 210 - copy.w);
+  copy.y = clamp(it.y + 4, 0, 297 - copy.h);
+  copy.z = ++S.z;
+  if (it.type === 'img') { copy.el = new Image(); copy.el.src = copy.src; }
+  S.items.push(copy);
+  S.sel = copy.id;
+  renderSheet();
+}
+
+/* =======================================================================
+   تصدير PDF وطباعة
+   ======================================================================= */
+async function ensureImgs() {
+  const ps = [];
+  S.items.forEach(it => {
+    if (it.type === 'img' && it.el && it.el.decode) ps.push(it.el.decode().catch(() => {}));
+  });
+  await Promise.all(ps);
+}
+
+function buildSheetCanvas(dpi) {
+  const px = dpi / 25.4;
+  const c = document.createElement('canvas');
+  c.width = Math.round(210 * px);
+  c.height = Math.round(297 * px);
+  const x = c.getContext('2d');
+  x.fillStyle = '#fff';
+  x.fillRect(0, 0, c.width, c.height);
+  S.items.slice().sort((a, b) => a.z - b.z).forEach(it => {
+    if (it.type === 'img') {
+      if (it.el && it.el.complete && it.el.naturalWidth) {
+        x.drawImage(it.el, it.x * px, it.y * px, it.w * px, it.h * px);
+      }
+    } else {
+      x.fillStyle = '#111';
+      x.textAlign = 'right';
+      x.textBaseline = 'middle';
+      x.font = '600 ' + (it.fs * px) + 'px system-ui, Arial, sans-serif';
+      x.fillText(it.text || '', (it.x + it.w) * px, (it.y + it.h / 2) * px);
+    }
+  });
+  return c;
+}
+
+function jpegSize(b) {
+  let i = 2;
+  while (i < b.length - 9) {
+    if (b[i] !== 0xFF) { i++; continue; }
+    const m = b[i + 1];
+    if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) {
+      const h = (b[i + 5] << 8) | b[i + 6];
+      const w = (b[i + 7] << 8) | b[i + 8];
+      return { w: w, h: h };
+    }
+    const len = (b[i + 2] << 8) | b[i + 3];
+    if (len < 2) break;
+    i += 2 + len;
+  }
+  return { w: 0, h: 0 };
+}
+
+function jpegToPDF(dataUrl, wPt, hPt) {
+  const b64 = dataUrl.substring(dataUrl.indexOf(',') + 1);
+  const bin = atob(b64);
+  const img = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) img[i] = bin.charCodeAt(i);
+  const size = jpegSize(img);
+  const enc = new TextEncoder();
+  const parts = [];
+  let len = 0;
+  const put = u8 => { parts.push(u8); len += u8.length; };
+  const putS = s => put(enc.encode(s));
+  const offs = [0];
+  function obj(n, dict, stream) {
+    offs[n] = len;
+    putS(n + ' 0 obj\n' + dict + '\n');
+    if (stream) { putS('stream\n'); put(stream); putS('\nendstream\n'); }
+    putS('endobj\n');
+  }
+  putS('%PDF-1.4\n');
+  const content = 'q ' + wPt.toFixed(2) + ' 0 0 ' + hPt.toFixed(2) + ' 0 0 cm /Im0 Do Q';
+  const cb = enc.encode(content);
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  obj(3, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + wPt.toFixed(2) + ' ' + hPt.toFixed(2) + '] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>');
+  obj(4, '<< /Length ' + cb.length + ' >>', cb);
+  obj(5, '<< /Type /XObject /Subtype /Image /Width ' + size.w + ' /Height ' + size.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + img.length + ' >>', img);
+  const xref = len;
+  putS('xref\n0 6\n0000000000 65535 f \n');
+  for (let i = 1; i <= 5; i++) putS(String(offs[i]).padStart(10, '0') + ' 00000 n \n');
+  putS('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
+  const out = new Uint8Array(len);
+  let p = 0;
+  for (let i = 0; i < parts.length; i++) { out.set(parts[i], p); p += parts[i].length; }
+  return out;
+}
+
+async function exportPDF() {
+  if (!S.items.length) { toast('ضيف عناصر على الورقة الأول'); return; }
+  busy(true, 'جاري تجهيز PDF…');
+  await new Promise(r => setTimeout(r, 30));
+  try {
+    await ensureImgs();
+    const c = buildSheetCanvas(300);
+    const jpg = c.toDataURL('image/jpeg', 0.92);
+    const bytes = jpegToPDF(jpg, 210 * MM2PT, 297 * MM2PT);
+    const blob = new Blob([bytes], { type: 'application/pdf' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'idprint-A4.pdf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 20000);
+    toast('تم تجهيز ملف PDF (A4 بمقاس حقيقي)');
+  } catch (e) {
+    toast('حصلت مشكلة في تصدير PDF، جرّب تاني');
+  }
+  busy(false);
+}
+
+function printSheet() {
+  if (!S.items.length) { toast('ضيف عناصر على الورقة الأول'); return; }
+  const w = window.open('', '_blank');
+  if (!w) { toast('المتصفح منع صفحة الطباعة — استخدم «تصدير PDF»'); return; }
+  try {
+    w.document.write('<!doctype html><html dir="rtl"><body style="font:16px system-ui;padding:24px">جاري التجهيز…</body></html>');
+  } catch (e) {}
+  setTimeout(async () => {
+    await ensureImgs();
+    const c = buildSheetCanvas(300);
+    const jpg = c.toDataURL('image/jpeg', 0.95);
+    const html = '<!doctype html><html dir="rtl"><head><meta charset="utf-8"><title>طباعة A4</title>' +
+      '<style>@page{size:A4;margin:0}html,body{margin:0;padding:0;background:#fff}' +
+      'img{width:210mm;height:297mm;display:block}' +
+      '.n{font:14px/1.6 system-ui,Arial;padding:10px 12px;background:#fffbe6;border-bottom:1px solid #f0e0a0;color:#4a3b00}' +
+      '@media print{.n{display:none}}</style></head><body>' +
+      '<div class="n">في نافذة الطباعة: اختار <b>100%</b> أو <b>Actual size</b>، والهوامش <b>None</b>، وشيل علامة «Fit to page».</div>' +
+      '<img src="' + jpg + '" onload="setTimeout(function(){window.print()},400)"></body></html>';
+    w.document.open();
+    w.document.write(html);
+    w.document.close();
+  }, 30);
+}
+
+/* =======================================================================
+   الربط بالأحداث
+   ======================================================================= */
+function init() {
+  // المقاسات
+  const ks = $('#kindSel');
+  Object.keys(SIZES).forEach(k => {
+    const o = document.createElement('option');
+    o.value = k;
+    o.textContent = SIZES[k].label;
+    ks.appendChild(o);
+  });
+
+  buildSliders();
+
+  // رفع الصور
+  ['inCam', 'inGal'].forEach(id => {
+    const inp = $('#' + id);
+    inp.addEventListener('change', function () {
+      addFiles(this.files);
+      this.value = '';
+    });
+  });
+  document.addEventListener('dragover', e => { e.preventDefault(); });
+  document.addEventListener('drop', e => {
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+      e.preventDefault();
+      addFiles(e.dataTransfer.files);
+    }
+  });
+  $('#clearImgs').onclick = () => {
+    if (!S.imgs.length) return;
+    S.imgs = []; S.items = []; S.cur = null; S.sel = null;
+    go('upload');
+    renderAll();
+  };
+
+  // التابات
+  $('#tabUpload').onclick = () => go('upload');
+  $('#tabEdit').onclick = () => { if (S.imgs.length) go('edit'); };
+  $('#tabSheet').onclick = () => { if (S.items.length) go('sheet'); };
+
+  // المحرر
+  $('#segCorners').onclick = () => setMode('corners');
+  $('#segAdjust').onclick = () => {
+    const rec = cur();
+    if (rec && !rec.base) { toast('اعمل «قص وتعديل المنظور» الأول'); return; }
+    setMode('adjust');
+  };
+  $('#btnDetect').onclick = () => {
+    const rec = cur(); if (!rec) return;
+    const q = detectCard(rec.src);
+    rec.corners = q || defaultCorners(rec);
+    drawEditor();
+    toast(q ? 'اتكشفت حدود البطاقة — عدّلها لو محتاج' : 'مش لاقي حدود واضحة، ظبّط الزوايا بإيدك');
+  };
+  $('#btnResetCorners').onclick = () => {
+    const rec = cur(); if (!rec) return;
+    rec.corners = defaultCorners(rec);
+    drawEditor();
+  };
+  $('#btnWarp').onclick = doWarp;
+  $('#btnAuto').onclick = () => {
+    const rec = cur(); if (!rec || !rec.base) return;
+    busy(true, 'جاري التحسين…');
+    setTimeout(() => {
+      try {
+        rec.autoC = autoEnhance(rec.base);
+        rec.adj = { br: 0, co: 0, sa: 0, sh: 0, trim: rec.adj.trim };
+        rec.baked = null;
+        syncSliders();
+        drawAdj();
+        toast('تم التحسين التلقائي — عدّل براحتك بعده');
+      } catch (e) { toast('التحسين مشتغلش على الصورة دي'); }
+      busy(false);
+    }, 30);
+  };
+  $('#btnResetAdj').onclick = () => {
+    const rec = cur(); if (!rec) return;
+    rec.autoC = null;
+    rec.adj = { br: 0, co: 0, sa: 0, sh: 0, trim: 0 };
+    rec.baked = null;
+    syncSliders();
+    drawAdj();
+  };
+  $('#btnBackCorners').onclick = () => setMode('corners');
+  $('#trim').addEventListener('input', function () {
+    const rec = cur(); if (!rec) return;
+    rec.adj.trim = +this.value;
+    $('#trimVal').textContent = r1(this.value) + '%';
+    schedulePreview();
+  });
+  ks.addEventListener('change', function () {
+    const rec = cur(); if (!rec) return;
+    rec.kind = this.value;
+    rec.mm = { w: SIZES[this.value].w, h: SIZES[this.value].h };
+    $('#szW').value = r2(rec.mm.w / 10);
+    $('#szH').value = r2(rec.mm.h / 10);
+    if (rec.base) toast('المقاس الجديد هيتطبق عند القص من جديد');
+  });
+  $('#szW').addEventListener('change', function () {
+    const rec = cur(); if (!rec) return;
+    rec.mm.w = clamp(+this.value * 10, 10, 210);
+    this.value = r2(rec.mm.w / 10);
+  });
+  $('#szH').addEventListener('change', function () {
+    const rec = cur(); if (!rec) return;
+    rec.mm.h = clamp(+this.value * 10, 10, 297);
+    this.value = r2(rec.mm.h / 10);
+  });
+
+  // الورقة
+  $('#btnAddText').onclick = addTextItem;
+  $('#btnAutoArrange').onclick = autoArrange;
+  $('#btnDup').onclick = duplicateSelected;
+  $('#btnDel').onclick = () => {
+    if (!S.sel) return;
+    S.items = S.items.filter(it => it.id !== S.sel);
+    S.sel = null;
+    renderSheet();
+    updateBar();
+  };
+  $('#btnFront').onclick = () => {
+    const it = S.sel ? findItem(S.sel) : null;
+    if (!it) return;
+    it.z = ++S.z;
+    renderSheet();
+  };
+  $('#btnCopies').onclick = () => {
+    const it = S.sel ? findItem(S.sel) : null;
+    if (!it) { toast('اختار عنصر الأول'); return; }
+    const n = clamp(parseInt($('#copies').value, 10) || 1, 1, 40);
+    for (let i = 1; i < n; i++) {
+      const cp = JSON.parse(JSON.stringify({ type: it.type, imgId: it.imgId, src: it.src, text: it.text, fs: it.fs, x: it.x, y: it.y, w: it.w, h: it.h }));
+      cp.id = uid(); cp.z = ++S.z;
+      if (it.type === 'img') { cp.el = new Image(); cp.el.src = cp.src; }
+      S.items.push(cp);
+    }
+    autoArrange();
+  };
+  ['itW', 'itH', 'itX', 'itY'].forEach(id => {
+    $('#' + id).addEventListener('change', function () {
+      const it = S.sel ? findItem(S.sel) : null;
+      if (!it) return;
+      const v = Math.max(0, (+this.value || 0) * 10);
+      if (id === 'itW') it.w = clamp(v, 5, 210);
+      if (id === 'itH') it.h = clamp(v, 5, 297);
+      if (id === 'itX') it.x = clamp(v, -it.w + 6, 210 - 6);
+      if (id === 'itY') it.y = clamp(v, -it.h + 6, 297 - 6);
+      placeEl(it);
+      syncSheetScale();
+      renderItemPanel();
+    });
+  });
+  $('#itText').addEventListener('input', function () {
+    const it = S.sel ? findItem(S.sel) : null;
+    if (!it || it.type !== 'text') return;
+    it.text = this.value;
+    const d = $('.it[data-id="' + it.id + '"]');
+    const sp = d ? d.querySelector('.tx') : null;
+    if (sp) sp.textContent = it.text || 'نص';
+  });
+  $('#itFs').addEventListener('change', function () {
+    const it = S.sel ? findItem(S.sel) : null;
+    if (!it || it.type !== 'text') return;
+    it.fs = clamp(+this.value || 4, 1.5, 20);
+    this.value = it.fs;
+    syncSheetScale();
+  });
+
+  // الشريط السفلي
+  $('#barMain').onclick = () => {
+    if (S.step === 'upload') { if (S.imgs.length) go('edit'); return; }
+    if (S.step === 'edit') {
+      const rec = cur(); if (!rec) return;
+      if (!rec.base) { toast('اعمل «قص وتعديل المنظور» الأول'); setMode('corners'); return; }
+      addImageItem(rec).then(() => go('sheet'));
+      return;
+    }
+    exportPDF();
+  };
+  $('#barPrint').onclick = printSheet;
+
+  // إعادة حساب مقاس الخط عند تغيير مقاس الشاشة
+  window.addEventListener('resize', () => { if (S.step === 'sheet') syncSheetScale(); });
+
+  updateBar();
+  renderUploadList();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
