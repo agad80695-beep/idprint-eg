@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>مطبعة الهوية — بطاقاتك على ورقة A4</title>
+<title>مطبعة الهوية: بطاقاتك على ورقة A4</title>
 <meta name="description" content="قص وتظبيط صور البطاقات والصور الشخصية وترتيبها على ورقة A4 بمقاسات حقيقية وطباعتها. كل المعالجة جوه المتصفح.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a6fd4'/%3E%3Crect x='7' y='10' width='18' height='12' rx='2' fill='%23fff'/%3E%3Ccircle cx='12' cy='16' r='2.4' fill='%231a6fd4'/%3E%3Crect x='17' y='14' width='6' height='1.6' fill='%231a6fd4'/%3E%3Crect x='17' y='17' width='6' height='1.6' fill='%231a6fd4'/%3E%3C/svg%3E">
 <style>
@@ -83,6 +83,7 @@ main{padding-top:14px}
 .bigpick label:active{background:#eef5ff}
 .bigpick svg{width:30px;height:30px;color:var(--brand)}
 .bigpick input{display:none}
+#inCam,#inGal{display:none}
 .thumbs{display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:10px; margin-top:4px}
 .thumb{border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff}
 .thumb .im{width:100%; height:88px; object-fit:cover; display:block; background:#f0f2f6}
@@ -313,7 +314,7 @@ footer{font-size:12px; color:var(--muted); text-align:center; padding:16px 14px 
               <div class="guide h" id="gh"></div>
             </div>
           </div>
-          <p class="hint" style="text-align:center;margin:10px 0 0">ورقة A4 — 21 × 29.7 سم. اسحب أي عنصر بصباعك لتحريكه.</p>
+          <p class="hint" style="text-align:center;margin:10px 0 0">ورقة A4 مقاس 21 × 29.7 سم. اسحب أي عنصر بصباعك لتحريكه.</p>
         </div>
       </div>
 
@@ -339,7 +340,7 @@ footer{font-size:12px; color:var(--muted); text-align:center; padding:16px 14px 
             </div>
             <div id="itTextWrap" style="display:none;margin-top:8px">
               <label class="field" for="itText">النص</label>
-              <input id="itText" type="text" placeholder="مثال: أحمد إبراهيم — 01000000000">
+              <input id="itText" type="text" placeholder="مثال: أحمد إبراهيم · 01000000000">
               <div style="margin-top:8px">
                 <label class="field" for="itFs">حجم الخط (مم)</label>
                 <input id="itFs" type="number" step="0.2" min="1.5" max="20">
@@ -363,7 +364,7 @@ footer{font-size:12px; color:var(--muted); text-align:center; padding:16px 14px 
 
 <footer>
   الأداة لتجهيز أوراق صاحبها فقط.<br>
-  كل الصور بتتعالج جوه متصفحك — مفيش أي صورة بتترفع لأي سيرفر، ومفيش حسابات ولا تسجيل ولا دفع.
+  كل الصور بتتعالج جوه متصفحك، ومفيش أي صورة بتترفع لأي سيرفر. مفيش حسابات ولا تسجيل ولا دفع.
 </footer>
 
 <div class="bar" id="bar">
@@ -378,7 +379,7 @@ footer{font-size:12px; color:var(--muted); text-align:center; padding:16px 14px 
 <script>
 "use strict";
 /* =======================================================================
-   مطبعة الهوية — كل حاجة بتشتغل جوه المتصفح، مفيش أي طلب شبكة.
+   مطبعة الهوية · كل حاجة بتشتغل جوه المتصفح، مفيش أي طلب شبكة.
    ======================================================================= */
 
 /* ---------- أدوات صغيرة ---------- */
@@ -1008,7 +1009,7 @@ function renderUploadList() {
     im.alt = '';
     const meta = document.createElement('div');
     meta.className = 'meta';
-    meta.innerHTML = '<span>' + (rec.corners ? 'حدود متكشفة' : 'حدود يدوية') + '</span><span>' + SIZES[rec.kind].label.split('—')[0].trim() + '</span>';
+    meta.innerHTML = '<span>' + (rec.corners ? 'حدود متكشفة' : 'حدود يدوية') + '</span><span>' + SIZES[rec.kind].label.split('·')[0].trim() + '</span>';
     const acts = document.createElement('div');
     acts.className = 'acts';
     const b1 = document.createElement('button');
@@ -1345,7 +1346,7 @@ function renderSheetPicker() {
     im.alt = '';
     const nm = document.createElement('div');
     nm.className = 'nm';
-    nm.textContent = SIZES[rec.kind].label.split('—')[0].trim() + ' · ' + r2(rec.mm.w / 10) + '×' + r2(rec.mm.h / 10);
+    nm.textContent = SIZES[rec.kind].label.split('·')[0].trim() + ' · ' + r2(rec.mm.w / 10) + '×' + r2(rec.mm.h / 10);
     const b = document.createElement('button');
     b.className = 'btn sm';
     b.textContent = 'ضيف';
@@ -1497,7 +1498,7 @@ function autoArrange() {
     if (y + it.h > 297 - M + 0.01) over = true;
   });
   renderSheet();
-  if (over) toast('العناصر أكتر من الورقة — شيل شوية أو صغّرهم');
+  if (over) toast('العناصر أكتر من الورقة · شيل شوية أو صغّرهم');
 }
 
 function duplicateSelected() {
@@ -1630,7 +1631,7 @@ async function exportPDF() {
 function printSheet() {
   if (!S.items.length) { toast('ضيف عناصر على الورقة الأول'); return; }
   const w = window.open('', '_blank');
-  if (!w) { toast('المتصفح منع صفحة الطباعة — استخدم «تصدير PDF»'); return; }
+  if (!w) { toast('المتصفح منع صفحة الطباعة · استخدم «تصدير PDF»'); return; }
   try {
     w.document.write('<!doctype html><html dir="rtl"><body style="font:16px system-ui;padding:24px">جاري التجهيز…</body></html>');
   } catch (e) {}
@@ -1705,7 +1706,7 @@ function init() {
     const q = detectCard(rec.src);
     rec.corners = q || defaultCorners(rec);
     drawEditor();
-    toast(q ? 'اتكشفت حدود البطاقة — عدّلها لو محتاج' : 'مش لاقي حدود واضحة، ظبّط الزوايا بإيدك');
+    toast(q ? 'اتكشفت حدود البطاقة · عدّلها لو محتاج' : 'مش لاقي حدود واضحة، ظبّط الزوايا بإيدك');
   };
   $('#btnResetCorners').onclick = () => {
     const rec = cur(); if (!rec) return;
@@ -1723,7 +1724,7 @@ function init() {
         rec.baked = null;
         syncSliders();
         drawAdj();
-        toast('تم التحسين التلقائي — عدّل براحتك بعده');
+        toast('تم التحسين التلقائي · عدّل براحتك بعده');
       } catch (e) { toast('التحسين مشتغلش على الصورة دي'); }
       busy(false);
     }, 30);
